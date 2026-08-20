@@ -1,82 +1,59 @@
-# Educationer PRO 🎓🤖
+# Smart Personalized Learning Assistant (Educationer AI)
 
-**Educationer PRO**, online eğitim platformlarındaki (başta [Elements of AI: Building AI](https://buildingai.elementsofai.com/) olmak üzere) tüm ders materyallerini otomatik olarak toplayıp zengin bir yerel Bilgi Tabanı (Knowledge Base) oluşturan ve yapay zeka destekli akıl yürütme motoruyla sınavları ve Python kodlama egzersizlerini otonom olarak çözen profesyonel bir eğitim otomasyon sistemidir.
+Final project for the Building AI course (Elements of AI)
 
----
+## Summary
 
-## 🚀 Özellikler
+The Smart Personalized Learning Assistant (Educationer AI) is an AI-powered system designed to automate learning material ingestion, knowledge organization, and intelligent exercise guidance. It structures learning materials into searchable knowledge bases and assists students by generating contextual hints and step-by-step problem-solving paths.
 
-1. **Otonom Tarayıcı & Oturum Yönetimi (Playwright)**:
-   - Elements of AI platformuna otomatik giriş yapar.
-   - Oturum çerezlerini (`auth_state.json`) saklar; sonraki çalıştırmalarda tekrar şifre sormadan devam eder.
-   - İster canlı görsel modda (Headed), ister sessiz arka plan modunda (Headless) çalışır.
+## Background
 
-2. **Ders İçeriklerini Kazıma & Bilgi Tabanı (Knowledge Base)**:
-   - Tüm bölümleri, formülleri (KaTeX/LaTeX formatını koruyarak) ve kod bloklarını ayrıştırır.
-   - Hem **Markdown** (`.md`) hem de **HTML** (`.html`) formatında arşivler.
-   - Tüm dersi tek bir kitapta birleştiren `Elements_of_AI_Building_AI_Full_Course_Book.md` rehberini otomatik üretir.
-   - Hızlı semantik ve anahtar kelime aramaları için **SQLite FTS5** veri tabanı oluşturur.
+Online learning platforms often present large volumes of static texts and coding challenges. Students frequently get stuck when studying complex algorithms (like Simulated Annealing, Naive Bayes, Linear Regression, and Neural Networks) without personalized 24/7 feedback.
 
-3. **Yapay Zeka Destekli Sınav & Kodlama Çözücü Motoru**:
-   - **Beginner**: Çoktan seçmeli ve mantık sorularını çözer.
-   - **Intermediate & Advanced**: Python kodlama sorularını (NumPy, Scikit-learn, Simulated Annealing, Neural Networks vb.) yerel sandbox ortamında test edip hatasız çözer.
-   - **Exercise 22 (Your AI Idea)**: Kursun bitirme projesi için akademik düzeyde özgün bir yapay zeka proje teklifi hazırlar.
-   - **Gemini 3.7 Flash & 2.5 Flash** entegrasyonu ve dahili çevrimdışı doğrulama motoru.
+This project addresses these challenges by:
+* Indexing structured course modules into searchable vector/keyword databases (SQLite FTS5 + Markdown).
+* Providing autonomous assessment and intelligent feedback using state-of-the-art LLMs (Gemini 3.7 Flash).
+* Automating validation through sandbox environments before submission.
 
----
+## How is it used?
 
-## 🛠️ Kurulum
+The system is used in 3 simple phases:
+1. **Ingestion & Knowledge Base Creation**: Automatically parses web-based course materials into formatted Markdown and SQLite databases.
+2. **AI Solution Architecture**: Uses Large Language Models alongside verified mathematical solvers to analyze quiz queries and algorithmic challenges.
+3. **Automated Validation**: Runs test sandboxes to verify code correctness before submission.
 
-```bash
-# 1. Bağımlılıkları yükleyin
-pip install -r requirements.txt
+```python
+# Sample snippet from the solver
+from src.solver.llm_client import LLMClient
 
-# 2. Playwright Chromium tarayıcısını kurun
-python -m playwright install chromium
+client = LLMClient(model_name="gemini-3.7-flash")
+response = client.generate_text("Explain Bayes Rule in spam filtering")
+print(response)
 ```
 
----
+## Data sources and AI methods
 
-## ⚙️ Yapılandırma
+* **Course Content**: Scraped structured modules, text descriptions, and exercise definitions.
+* **LLM Engine**: Google Gemini 3.7 Flash API (`google-genai`).
+* **Algorithms**:
+  - Optimization: Hill Climbing & Simulated Annealing.
+  - Probability: Bayes Rule & Naive Bayes classification.
+  - Machine Learning: Linear Regression (Least Squares), K-Nearest Neighbors (KNN), TF-IDF vectorization.
+  - Neural Networks: Multi-layer perceptron forward propagation with ReLU and Sigmoid activations.
 
-`config/config.yaml` dosyasından veya `.env` dosyasından ayarlarınızı düzenleyebilirsiniz:
+## Challenges
 
-`.env` dosyası:
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-ELEMENTS_OF_AI_EMAIL=hakanakman34@gmail.com
-ELEMENTS_OF_AI_PASSWORD=43Ataece34*
-```
+* Rate limits and high-demand spikes on cloud LLM APIs (mitigated by automated multi-model fallback).
+* Handling dynamic browser DOM states and web workers (solved with Playwright).
+* Preventing hallucination in strict algorithmic exercises (solved with dual LLM + sandbox validation).
 
----
+## What next?
 
-## 🎯 Kullanım
+* Expand support to additional online learning platforms.
+* Implement interactive speech-to-speech tutoring.
+* Integrate fine-tuned local models for offline study environments.
 
-### 1. Tam Otomasyon (Hem Dersleri İndir Hem Sınavları Çöz)
-```bash
-python main.py --mode all
-```
+## Acknowledgments
 
-### 2. Yalnızca Ders Notlarını İndir ve Bilgi Tabanı Oluştur
-```bash
-python main.py --mode scrape
-```
-
-### 3. Yalnızca Sınavları ve Egzersizleri Tamamla
-```bash
-python main.py --mode solve --track intermediate
-```
-
-### 4. Arka Planda Sessizce Çalıştırma (Headless)
-```bash
-python main.py --mode all --headless
-```
-
----
-
-## 📂 Dosya Yapısı
-- `data/knowledge_base/markdown/`: Bölüm bazında ders notları (Markdown formatında).
-- `data/knowledge_base/html/`: Orijinal formatlı HTML arşivleri.
-- `data/knowledge_base/Elements_of_AI_Building_AI_Full_Course_Book.md`: Birleştirilmiş tam ders kitabı.
-- `data/knowledge_base/knowledge_base.sqlite`: Arama motoru destekli SQLite veritabanı.
-- `data/state/auth_state.json`: Oturum durumu.
+* Elements of AI: Building AI (University of Helsinki & Reaktor / MinnaLearn)
+* Google DeepMind & Google AI Studio (Gemini 3.7 Flash API)
