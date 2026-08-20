@@ -1,0 +1,37 @@
+# Educationer PRO Configuration
+
+target:
+  name: "Building AI"
+  base_url: "https://buildingai.elementsofai.com"
+  login_url: "https://buildingai.elementsofai.com"
+  
+auth:
+  email: "hakanakman34@gmail.com"
+  password: "43Ataece34*"
+
+browser:
+  headless: false          # Set to true for background running, false to watch live in browser
+  slow_mo_ms: 100          # Slow down operations by ms for reliability and natural interaction
+  timeout_ms: 30000
+  viewport:
+    width: 1280
+    height: 800
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+llm:
+  provider: "gemini"
+  model: "gemini-3.7-flash"
+  temperature: 0.1
+  max_retries: 3
+
+scraper:
+  output_dir: "./data/knowledge_base"
+  formats: ["markdown", "html"]
+  include_images: true
+  clean_katex: true
+
+solver:
+  track_difficulty: "intermediate" # "beginner", "intermediate", "advanced"
+  auto_submit: true
+  verify_locally_before_submit: true
+  max_healing_attempts: 3
